@@ -151,7 +151,9 @@ The TCode interpreter code usually contains on-board smoothing algorithms that c
 
 ## Device Commands
 
-Additional instructions to and from the device can be controlled through a predetermined list of commands prefixed with the letter `D` or `d`.
+This is a list of additional predetermined instructions to the device, prefixed with the letter `D` or `d`.
+
+In most cases these are request for information from the connected device, and will trigger a response from the device over serial.
 
 Device Commands currently available:
 
@@ -161,6 +163,10 @@ Device Commands currently available:
 | `D1`    | Identify TCode version                                    |
 | `D2`    | List available axes and associated user range preferences |
 | `DSTOP` | Stop device                                               |
+
+`D0` is often used as a handshake or query to establish the identity of the attached device.
+
+`DSTOP` has the effect of instantly freezing all axis positions (vibration channels go to zero). This can be a safety feature, but it is most useful for TCode players, for example sent to the device when the user hits "Pause" or "Stop".
 
 ## Save commands
 
